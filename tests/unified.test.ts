@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { PROFILES, SPECIES_IDS, filterProfiles } from '../src/data/botanical';
+import { ANATOMY } from '../src/data/anatomy';
+import { physiology } from '../src/model/physiology';
+import { DEFAULTS, validateSetup, getGraph, validateGraph } from '../src/model/plant';
+import { StageController, defaultSetup } from '../src/model/controller';
+test('species dossiers are unique and supported',()=>{assert.equal(PROFILES.length,29);assert.equal(new Set(SPECIES_IDS).size,29);for(const id of SPECIES_IDS)assert.equal(validateSetup({schemaVersion:1,interactiveId:'lt.plant.growth.meristems-branching',parameters:{species:id}}).parameters.species,id);});
+test('species search finds adaptations and lineages',()=>{assert.ok(filterProfiles('carnivorous','All specimens').length>=2);assert.ok(filterProfiles('','Non-flowering').some(p=>p.id==='fern'));assert.ok(filterProfiles('','Woody plants').some(p=>p.id==='oak'));});
+test('physiology responds to drought and salinity without negative outputs',()=>{const base={...DEFAULTS,humidity:55,wind:15,salinity:0,nutrients:80,co2:420,photoperiod:12,flooded:false};const a=physiology(base),b=physiology({...base,water:8});assert.ok(b.uptake<a.uptake);assert.ok(b.turgor<a.turgor);assert.ok(b.stress>a.stress);assert.ok(physiology({...base,salinity:100}).uptake<=a.uptake);for(const v of Object.values(b))if(typeof v==='number')assert.ok(Number.isFinite(v));});
+test('CAM night opening differs from day',()=>{const p={...DEFAULTS,species:'cactus',humidity:55,wind:15,salinity:0,nutrients:80,co2:420,photoperiod:12,flooded:false};assert.ok(physiology({...p,night:true}).opening>physiology({...p,night:false}).opening);});
+test('anatomy registry has canonical stable IDs',()=>{assert.ok(ANATOMY.length>=30);for(const id of ['plant:tissue:xylem','plant:tissue:phloem','plant:cell:guard','plant:tissue:cambium'])assert.ok(ANATOMY.some(a=>a.id===id));});
+test('new modes and actions round-trip through stage setup',async()=>{const c=new StageController(defaultSetup());c.dispatch({type:'setSpecies',payload:'oak'});c.dispatch({type:'setMode',payload:'wood'});c.dispatch({type:'setExperiment',payload:'drought'});const s=c.getSetup();const r=new StageController(s);assert.deepEqual(r.getSetup(),s);await r.applySetup(s);assert.deepEqual(r.getSetup(),s);c.dispose();r.dispose();});
+test('pruning and abscission persist without silent reappearance',()=>{const c=new StageController(defaultSetup());c.dispatch({type:'abscise',entityId:'leaf:1'});assert.equal(getGraph(c.getSnapshot().parameters).nodes.some(n=>n.id==='leaf:1'),false);assert.deepEqual(validateGraph(getGraph(c.getSnapshot().parameters)),[]);c.reset();assert.equal(getGraph(c.getSnapshot().parameters).nodes.some(n=>n.id==='leaf:1'),true);c.dispose();});
+test('trap action rejects unsupported species',()=>{const c=new StageController(defaultSetup());assert.throws(()=>c.dispatch({type:'triggerTrap'}),/no supported/);c.dispatch({type:'setSpecies',payload:'venus'});c.dispatch({type:'triggerTrap'});assert.equal(c.getSetup().parameters.trapClosed,true);c.dispose();});

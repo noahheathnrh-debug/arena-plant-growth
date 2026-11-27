@@ -1,0 +1,1 @@
+{"schemaVersion":1,"interactiveId":"lt.plant.growth.meristems-branching","parameters":{"day":18,"water":65,"temperature":22,"light":75,"apicalDominance":true,"growthEnabled":true,"baselineDay":18},"presentation":{"labels":true,"controls":true,"layers":{"roots":true,"zones":true}},"seed":42}

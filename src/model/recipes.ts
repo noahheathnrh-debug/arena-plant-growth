@@ -1,0 +1,9 @@
+import { LEAF_RECIPE } from './geometry';
+export const ORGAN_RECIPES = {
+  leaf: { id: 'recipe:leaf:trifoliate:v1', typeId: 'plant:organ:leaf', parameters: LEAF_RECIPE, species: 'Phaseolus vulgaris representative', axes: 'Y-up; blade extends +X', anchors: ['petiole-proximal', 'midrib-distal'], fidelity: 'authored evidence-guided' },
+  maizeLeaf: { id: 'recipe:leaf:parallel:v1', typeId: 'plant:organ:leaf', parameters: { ...LEAF_RECIPE, width: 0.18, parallel: true, serration: 0 }, species: 'Zea mays representative', axes: 'Y-up; blade extends +X', anchors: ['sheath', 'blade-tip'], fidelity: 'authored schematic' },
+  seedBean: { id: 'recipe:seed:bean:v1', typeId: 'plant:organ:seed', parameters: { cotyledons: 2, endosperm: 'reduced', emergence: 'epigeal' }, axes: 'Y-up; radicle -Y', anchors: ['testa', 'embryo-axis', 'radicle', 'cotyledon'], fidelity: 'authored evidence-guided' },
+  seedMaize: { id: 'recipe:seed:maize:v1', typeId: 'plant:organ:seed', parameters: { cotyledons: 1, scutellum: true, endosperm: 'persistent', emergence: 'coleoptile-protected' }, axes: 'Y-up; radicle -Y', anchors: ['pericarp', 'endosperm', 'scutellum', 'coleoptile', 'coleorhiza'], fidelity: 'authored evidence-guided' },
+  meristem: { id: 'recipe:meristem:v1', typeId: 'plant:tissue:meristem', parameters: { zones: ['division', 'elongation', 'differentiation'], cellCount: 60, rootCap: true }, axes: 'Y-up; root tip rotated 180°', anchors: ['apex', 'division', 'elongation', 'differentiation'], fidelity: 'evidence-guided tissue schematic; not cell-cycle prediction' },
+  flower: { id: 'recipe:flower:arabidopsis:v1', typeId: 'plant:organ:flower', parameters: { sepals: 4, petals: 4, stamens: 6, carpels: 2, embryoSac: 'Polygonum-type' }, axes: 'Y-up; ovary base, stigma +Y', anchors: ['anther', 'stigma', 'style', 'ovary', 'ovule', 'micropyle'], fidelity: 'authored representative reconstruction' }
+};
