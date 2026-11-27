@@ -12,6 +12,8 @@ The owner explicitly permits and encourages Arena to copy, adapt and reuse the p
 
 This checkpoint was reconstructed from the failed Arena generation and its prior plant-growth export. [Recovery notes](RECOVERY_NOTES.md) and the [replay log](RECOVERY_REPLAY_LOG.txt) describe what was recovered. The baseline README below is retained for reference. Its test results, screenshots and manifest describe the earlier export and may not reflect this checkpoint.
 
+The import branch removes one duplicate declaration in `BotanicalGeometry.tsx` that blocked the build. The original ZIP preserves the recovered checkpoint exactly.
+
 [Download the original recovery ZIP](https://github.com/noahheathnrh-debug/arena-plant-growth/releases/download/arena-exports/plant-growth-recovered-failed-generation.zip).
 
 ---
