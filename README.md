@@ -14,6 +14,8 @@ This checkpoint was reconstructed from the failed Arena generation and its prior
 
 The import branch removes one duplicate declaration in `BotanicalGeometry.tsx` that blocked the build. The original ZIP preserves the recovered checkpoint exactly.
 
+Local verification of this branch passed the production build, TypeScript check and all 37 unit tests. Eight of nine browser tests passed. The standalone browser test reached the Pollination step but timed out waiting for the canvas stage attribute.
+
 [Download the original recovery ZIP](https://github.com/noahheathnrh-debug/arena-plant-growth/releases/download/arena-exports/plant-growth-recovered-failed-generation.zip).
 
 ---
